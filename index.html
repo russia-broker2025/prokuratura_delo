@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Приемная Жирного Брокера</title>
+    <style>
+        :root {
+            --primary: #ff5722;
+            --primary-dark: #e64a19;
+            --secondary: #ffc107;
+            --dark: #333;
+            --light: #f5f5f5;
+            --gray: #777;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: var(--light);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        
+        header {
+            background: linear-gradient(to right, var(--dark), #000);
+            padding: 30px 50px;
+            text-align: center;
+            border-bottom: 5px solid var(--secondary);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--secondary);
+            text-shadow: 0 0 10px rgba(255, 193, 7, 0.5);
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+        
+        .logo span {
+            color: var(--primary);
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            margin: 20px 0;
+            color: var(--light);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+        
+        .subtitle {
+            font-size: 1.5rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+        
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 30px;
+        }
+        
+        .services {
+            flex: 1;
+            min-width: 300px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            margin-right: 20px;
+        }
+        
+        .form-section {
+            flex: 1;
+            min-width: 300px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+        }
+        
+        h2 {
+            font-size: 2rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid var(--primary);
+            text-align: center;
+        }
+        
+        .service-list {
+            list-style: none;
+        }
+        
+        .service-list li {
+            padding: 15px;
+            margin-bottom: 15px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            border-left: 5px solid var(--primary);
+            transition: transform 0.3s, background 0.3s;
+        }
+        
+        .service-list li:hover {
+            transform: translateX(10px);
+            background: rgba(0, 0, 0, 0.5);
+        }
+        
+        .service-list h3 {
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--secondary);
+            font-weight: 600;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--gray);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--light);
+            font-size: 1rem;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        button {
+            background: linear-gradient(to right, var(--primary), var(--primary-dark));
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .contacts {
+            padding: 30px;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.5);
+        }
+        
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 20px;
+        }
+        
+        .contact-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            min-width: 200px;
+            transition: transform 0.3s;
+        }
+        
+        .contact-item:hover {
+            transform: scale(1.05);
+        }
+        
+        .contact-item h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        footer {
+            background: #000;
+            padding: 20px;
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+        
+        .fat-broker {
+            position: absolute;
+            bottom: -20px;
+            right: 30px;
+            width: 150px;
+            height: 150px;
+            background: var(--secondary);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 5rem;
+            color: var(--dark);
+            font-weight: bold;
+            z-index: 1;
+            opacity: 0.8;
+            transform: rotate(15deg);
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .blink {
+            animation: blink 1s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .services {
+                margin-right: 0;
+                margin-bottom: 20px;
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .fat-broker {
+                width: 100px;
+                height: 100px;
+                font-size: 3rem;
+                right: 10px;
+                bottom: -10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <div class="logo">РЕЕСТР ЗАЯВОК<span>БРОКЕР РОСТОВА</span></div>
+                <h1>Актуальный список на 20.10.2025</h1>
+            </div>
+            <div class="fat-broker pulse">$</div>
+        </header>
+        
+        <div class="main-content">
+            <section class="services">
+                <h2>Клиенты на дообработку заявок</h2>
+                <ul class="service-list">
+                    <li>
+                        <h3>Нелли Зверева</h3>
+                        <p>Обработка тестирование.Есть сомнения в правовых участиях в торгах Персональные с комиссией 0.5% (минимально 5000 ₽)</p>
+                    </li>
+                    <li>
+                        <h3>Татьяна Сычёва </h3>
+                        <p>Разработка стратегии сгарантированным ROI*,отказ оплаты штрафа</p>
+                    </li>
+                    <li>
+                        <h3>Валерий Голиков</h3>
+                        <p>Экclusive доступ к закрытым инвестиционным фондам и IPO.Отказ сотрудничества</p>
+                    </li>
+                    <li>
+                        <h3>Геннадий Корягин</h3>
+                        <p>Обработка платежа смены шлюз. Ориеровачно февраль 2026</p>
+                    </li>
+                    <li>
+                        <h3>Елена Макаренко</h3>
+                        <p>Специальные условия для бизнесов с выручкой от 100 млн ₽ в год</p>
+                    </li>
+                </ul>
+                <p style="margin-top: 20px; text-align: center; font-style: italic; color: var(--secondary);">
+                    * Игорь Дунаев (Риск Одной Сотни) - риск смены шлюза, переход операции в транзит.
+                </p>
+            </section>
+            
+            <section class="form-section">
+                <h2>Уменьши свой срок колонии</h2>
+                <form id="brokerForm">
+                    <div class="form-group">
+                        <label for="name">Ваше Имя (и Фамилия)</label>
+                        <input type="text" id="name" placeholder="Иван Иванов" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Телефон (с кодом страны)</label>
+                        <input type="tel" id="phone" placeholder="+7 ___ ___ ____" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Номер родственника после вашего ареста</label>
+                        <input type="email" id="email" placeholder="ivan@topmail.lux" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="amount">Сколько готовы заплатить?(₽)</label>
+                        <input type="number" id="amount" min="100000" placeholder="Минимум 100 000 ₽" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="service">Выберите Услугу</label>
+                        <select id="service" required>
+                            <option value="">-- Премиум Услуги --</option>
+                            <option value="trade">Выездл для следовталя для аресита</option>
+                            <option value="consult">Инвестиционный Консалтинг</option>
+                            <option value="vip">VIP-доступ к рынкам</option>
+                            <option value="guru">Личный Финансовый Гуру</option>
+                            <option value="corp">Не более 3 лет колонии</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Специальные Требования (опционально)</label>
+                        <textarea id="message" rows="4" placeholder="Ваши пожелания к работе с капиталом..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="blink">Сдаться добровольно</button>
+                </form>
+            </section>
+        </div>
+        
+        <section class="contacts">
+            <h2>СОГЛАСНО СТАТЬЕ УГЛОВНОЕ ПРЕСЛЕДОВАНИЕ ДО 7 ЛЕТ, ВНИМАТЕЛЬНО ЧИТАЙТЕ УСЛОВИЯ</h2>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <h3>Адвокат в случае ареста</h3>
+                    <p>г.Ростов Выезд по всему городу </p>
+                    <p>Бизнес-центр "Capital Hill"</p>
+                </div>
+                
+                <div class="contact-item">
+                    <h3>Средний срок за отмывание средств</h3>
+                    <p>Наши клиенты сядут не более чем на 3 года</p>
+                    <p>Лучше 3 года отсидите и будете с деньгами</p>
+                </div>
+                
+                <div class="contact-item">
+                    <h3>Пархоменко Николай Ильиич</h3>
+                    <p>Следователь РО КА готов принять явку с повинной</p>
+                    <p>Уменьши свой срок - напиши добровольную сдачу</p>
+                </div>
+            </div>
+        </section>
+        
+        <footer>
+            <p>© 2015 Приемная Жирного Брокера. Все права защищены (особенно наши комиссионные).</p>
+            <p>За отказ от оплат штрафа вы будете внесены в санкционный списки.</p>
+        </footer>
+    </div>
+    
+    <script>
+        document.getElementById('brokerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Получаем значения из формы
+            const name = document.getElementById('name').value;
+            const amount = document.getElementById('amount').value;
+            
+            // Создаем сообщение
+            const message = `Новый клиент: ${name}!\nСумма инвестиций: ${amount} ₽\nСрочно свяжитесь с клиентом!`;
+            
+            // Анимация подтверждения
+            const form = this;
+            form.reset();
+            
+            // Создаем эффект
+            form.style.backgroundColor = 'rgba(76, 175, 80, 0.3)';
+            setTimeout(() => {
+                form.style.backgroundColor = '';
+            }, 2000);
+            
+            // В реальном приложении здесь был бы AJAX запрос
+            alert('Заявка принята! Ваш личный менеджер свяжется с вами в течение 5 минут (или следующего рабочего дня).');
+            console.log('Новая заявка:', message);
+        });
+        
+        // Анимация для элементов
+        const services = document.querySelectorAll('.service-list li');
+        services.forEach((service, index) => {
+            service.style.transitionDelay = `${index * 0.1}s`;
+        });
+    </script>
+</body>
+</html>
